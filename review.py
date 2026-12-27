@@ -39,7 +39,7 @@ def audit(report, margin, cost):
 
 def choose_evidence(call, packet):
     """Permit only a verified selection of evidence IDs; decisions remain deterministic."""
-    prompt={"task":"Select 3 to 5 supporting evidence IDs for this review. Always include E1,E2,E3. Return only JSON with citations array, no narrative.", 
+    prompt={"task":"Select 3 to 5 supporting evidence IDs for this review. Always include E1,E2,E3. Return only JSON with citations array, no narrative.",
             "evidence":packet["evidence"]}
     try:
         result=json.loads(call(prompt))
