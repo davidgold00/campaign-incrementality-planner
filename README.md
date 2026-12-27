@@ -57,7 +57,7 @@ Optional local Ollama installation and already-installed model:
 python review.py --margin 0.40 --cost-per-contact 0.05 --model qwen2.5:3b
 ```
 
-The optional model cannot change the decision gate or the economic calculations, and only receives aggregate evidence. No model-side extraction accuracy or human time savings have been demonstrated. The local-model path is testable with mocked responses; the offline workflow works without it.
+The optional model cannot change the decision gate or the economic calculations, and only receives aggregate evidence. No model-side extraction accuracy or human time savings have been demonstrated. The offline workflow works without it. In an additional real CPU inference smoke test, Qwen2.5-0.5B-Instruct Q4_K_M through llama.cpp b13733 returned a JSON mapping instead of the required citation array. The validator abstained with no citations. This checks safe rejection on one saved aggregate case, not model accuracy or reviewer productivity.
 
 ## Data and limitations
 
