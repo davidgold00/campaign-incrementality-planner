@@ -1,0 +1,256 @@
+{
+  "contact_budget": 0.2,
+  "dataset": {
+    "arm_order": [
+      "No E-Mail",
+      "Mens E-Mail",
+      "Womens E-Mail"
+    ],
+    "randomized_counts": [
+      21306,
+      21307,
+      21387
+    ],
+    "rows": 64000,
+    "seed": 208,
+    "sha256_uncompressed": "00a6a868e05a9ffe7382da51629f6d6dce88c5acfc945e79d314ebc78fd3a2c0",
+    "source": "https://hillstorm1.s3.us-east-2.amazonaws.com/hillstorm_no_indices.csv.gz",
+    "splits": [
+      32000,
+      16000,
+      16000
+    ]
+  },
+  "gate_met": false,
+  "holdout": {
+    "no_email": {
+      "contacts_by_arm": [
+        16000,
+        0,
+        0
+      ],
+      "dr": {
+        "ci95": [
+          0.23931428009444944,
+          0.7819304838118293
+        ],
+        "mean": 0.5106223819531394,
+        "n": 16000
+      },
+      "incremental_dr_vs_none": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 16000
+      },
+      "ipw": {
+        "ci95": [
+          0.2268722419804326,
+          0.7692815080195674
+        ],
+        "mean": 0.498076875,
+        "n": 16000
+      },
+      "observed_matches": 5305
+    },
+    "recent_best_email": {
+      "contacts_by_arm": [
+        12800,
+        3200,
+        0
+      ],
+      "dr": {
+        "ci95": [
+          0.5318672271243745,
+          1.343527154443341
+        ],
+        "mean": 0.9376971907838577,
+        "n": 16000
+      },
+      "incremental_dr_vs_none": {
+        "ci95": [
+          0.09390533642167531,
+          0.7602442812397613
+        ],
+        "mean": 0.4270748088307183,
+        "n": 16000
+      },
+      "ipw": {
+        "ci95": [
+          0.5121345235531789,
+          1.325192976446821
+        ],
+        "mean": 0.91866375,
+        "n": 16000
+      },
+      "observed_matches": 5250
+    },
+    "tree_small": {
+      "contacts_by_arm": [
+        12800,
+        2147,
+        1053
+      ],
+      "dr": {
+        "ci95": [
+          0.3370191012315587,
+          0.9204498561757326
+        ],
+        "mean": 0.6287344787036456,
+        "n": 16000
+      },
+      "incremental_dr_vs_none": {
+        "ci95": [
+          -0.05044035469690998,
+          0.28666454819792253
+        ],
+        "mean": 0.11811209675050628,
+        "n": 16000
+      },
+      "ipw": {
+        "ci95": [
+          0.3111224604388255,
+          0.8944650395611745
+        ],
+        "mean": 0.60279375,
+        "n": 16000
+      },
+      "observed_matches": 5238
+    }
+  },
+  "holdout_max_spend": 499.0,
+  "holdout_positive_spend": 129,
+  "paired_challenger_minus_baseline": {
+    "capped_spend_dr": {
+      "bootstrap_ci95": [
+        -0.23237080318455383,
+        0.014893130623184732
+      ],
+      "ci95": [
+        -0.23336360333602263,
+        0.014997900236357303
+      ],
+      "mean": -0.10918285154983266,
+      "n": 16000
+    },
+    "dr": {
+      "bootstrap_ci95": [
+        -0.7089357016620014,
+        0.03230055117463021
+      ],
+      "ci95": [
+        -0.6699926639930991,
+        0.05206723983267486
+      ],
+      "mean": -0.30896271208021214,
+      "n": 16000
+    },
+    "ipw": {
+      "bootstrap_ci95": [
+        -0.7120970156249999,
+        0.025427624999999468
+      ],
+      "ci95": [
+        -0.6779975604062778,
+        0.046257560406277876
+      ],
+      "mean": -0.31587,
+      "n": 16000
+    }
+  },
+  "segments_challenger": [
+    {
+      "adequate_support": true,
+      "eligible": 1358,
+      "email": "Mens E-Mail",
+      "incremental_spend_dr": {
+        "ci95": [
+          -0.1125588840635019,
+          2.7582547269661926
+        ],
+        "mean": 1.3228479214513453,
+        "n": 1358
+      },
+      "randomized_counts": [
+        462,
+        441,
+        455
+      ],
+      "recency": ">3 months"
+    },
+    {
+      "adequate_support": true,
+      "eligible": 789,
+      "email": "Mens E-Mail",
+      "incremental_spend_dr": {
+        "ci95": [
+          0.054566508779079204,
+          1.8988668189356492
+        ],
+        "mean": 0.9767166638573642,
+        "n": 789
+      },
+      "randomized_counts": [
+        259,
+        244,
+        286
+      ],
+      "recency": "<=3 months"
+    },
+    {
+      "adequate_support": false,
+      "eligible": 100,
+      "email": "Womens E-Mail",
+      "incremental_spend_dr": {
+        "ci95": [
+          -5.698961278611081,
+          2.3212645615648357
+        ],
+        "mean": -1.6888483585231222,
+        "n": 100
+      },
+      "randomized_counts": [
+        38,
+        32,
+        30
+      ],
+      "recency": ">3 months"
+    },
+    {
+      "adequate_support": true,
+      "eligible": 953,
+      "email": "Womens E-Mail",
+      "incremental_spend_dr": {
+        "ci95": [
+          -2.2821629834629733,
+          1.2152615327725744
+        ],
+        "mean": -0.5334507253451994,
+        "n": 953
+      },
+      "randomized_counts": [
+        327,
+        322,
+        304
+      ],
+      "recency": "<=3 months"
+    }
+  ],
+  "selected_baseline": "recent_best_email",
+  "selected_challenger": "tree_small",
+  "target": 0.1,
+  "train_spend_cap_99_5": 66.84070000000014,
+  "validation_dr": {
+    "high_spend_best_email": 1.1807260906516717,
+    "random_best_email": 0.9442664808709055,
+    "recent_affinity": 1.0819738979601925,
+    "recent_best_email": 1.211963065739475,
+    "rfm_affinity": 1.124741527581115,
+    "ridge_uplift": 0.7524837605698308,
+    "segment_uplift": 1.0844155406319937,
+    "tree_medium": 0.816354992288369,
+    "tree_small": 0.9554465513935897
+  }
+}
