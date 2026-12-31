@@ -44,6 +44,21 @@ class ReviewTest(unittest.TestCase):
         p=audit(self.report,.4,.05)
         self.assertEqual(choose_evidence(lambda _: '{"citations":["E1","E2","E3"]}',p)["status"],"needs_human_review")
         self.assertEqual(choose_evidence(lambda _: '{"citations":["E1","E2","invented"]}',p)["status"],"agent_abstained")
+    def test_malformed_model_cannot_add_decisions(self):
+        p=audit(self.report,.4,.05)
+        for raw in ('null','[]','{"citations":["E1","E2","E3"],"decision":"launch"}',
+                    '{"citations":["E1","E2","E3","E3"]}'):
+            with self.subTest(raw=raw):
+                out=choose_evidence(lambda _:raw,p)
+                self.assertEqual(out,{"status":"agent_abstained","citations":[]})
+
+    def test_custom_report_provenance_and_invalid_budget(self):
+        out=audit(self.report,.4,.05,source="other.json")
+        self.assertEqual(out["evidence"]["E2"]["source"].split("#")[0],"other.json")
+        for b in (0,-1,1.1,float("nan")):
+            with self.subTest(b=b):
+                with self.assertRaises(ValueError):audit({**self.report,"contact_budget":b},.4,.05)
+
     def test_transport_abstains(self):
         def fail(_): raise OSError("offline")
         self.assertEqual(choose_evidence(fail,audit(self.report,.4,.05))["status"],"agent_abstained")
